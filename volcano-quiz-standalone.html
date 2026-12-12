@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Извержение вулкана — тест</title>
+<meta name="claude:search" content="Интерактивный тест из пяти вопросов об извержении вулкана: выбор одного и нескольких ответов, расстановка вулканов по высоте, задача на расчёт и угадывание вулкана. Оформлен в цветах лавы и пепла, показывает результат и разбор ответов. Похож на школьную викторину по географии.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#fff4ea;--bg2:#ffd9bd;--card:#ffffff;--text:#2b1410;--muted:#7a5648;--accent:#e8480c;--accent2:#ff9d1c;--ok:#1f8a4c;--bad:#c62828;--line:#f0cdb6;--soft:#fff0e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg1:#120706;--bg2:#2e0f08;--card:#1f0d0a;--text:#fbe9de;--muted:#c49a88;--accent:#ff6a1a;--accent2:#ffb020;--ok:#4cd387;--bad:#ff6b6b;--line:#4a2218;--soft:#2a120d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#120706;--bg2:#2e0f08;--card:#1f0d0a;--text:#fbe9de;--muted:#c49a88;--accent:#ff6a1a;--accent2:#ffb020;--ok:#4cd387;--bad:#ff6b6b;--line:#4a2218;--soft:#2a120d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+header{text-align:center;padding-top:8px}
+header svg{width:100%;max-width:420px;height:auto}
+h1{margin:0;font-size:clamp(1.7rem,6vw,2.4rem);background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:4px 0 18px}
+.ember{animation:rise 3s infinite ease-in;opacity:0}
+.ember:nth-child(2){animation-delay:.8s}.ember:nth-child(3){animation-delay:1.6s}.ember:nth-child(4){animation-delay:2.2s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 30px rgba(232,72,12,.12)}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:6px}
+.hint{display:inline-block;font-size:.8rem;color:var(--accent);background:var(--soft);padding:2px 10px;border-radius:20px;margin-bottom:10px}
+h2{font-size:1.15rem;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;background:var(--soft);color:var(--text);border:2px solid var(--line);border-radius:12px;font:inherit;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt b{min-width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--line);font-size:.85rem}
+.opt.sel{border-color:var(--accent);background:var(--card)}
+.opt.sel b{background:var(--accent);color:#fff}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:6px;margin-left:auto}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.row button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem;cursor:pointer}
+.row button:disabled{opacity:.3}
+input[type=text],input[type=number]{width:100%;padding:14px;font:inherit;color:var(--text);background:var(--soft);border:2px solid var(--line);border-radius:12px}
+input:focus{outline:none;border-color:var(--accent)}
+.task{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:.95rem}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.95rem}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card));border:1px solid var(--ok)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 15%,var(--card));border:1px solid var(--bad)}
+.btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.score{text-align:center}
+.big{font-size:3.2rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rev{text-align:left;margin-top:14px}
+.rev div{padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.themebtn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:20px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.win{font-size:1.05rem}
+.tk{margin:14px 0}.tk svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 8px 30px rgba(232,72,12,.3)}
+.lbl{display:block;margin:6px 0;color:var(--muted);font-size:.9rem}
+.note{margin-top:10px;text-align:center;color:var(--muted);font-size:.9rem;min-height:1.2em}
+.btn.ghost{margin-top:8px}
+</style>
+</head>
+<body>
+<button class="themebtn" id="th" aria-label="Сменить тему">🌓 Тема</button>
+<div class="wrap">
+<header>
+<svg viewBox="0 0 420 170" role="img" aria-label="Извержение вулкана">
+<defs><radialGradient id="g" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#ff9d1c" stop-opacity=".8"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a1e"/><stop offset="1" stop-color="#1c0b08"/></linearGradient></defs>
+<ellipse cx="210" cy="70" rx="150" ry="80" fill="url(#g)"/>
+<path d="M30 170 L165 62 L190 70 L230 66 L255 62 L390 170Z" fill="url(#m)"/>
+<path d="M190 70 L200 100 L208 84 L214 118 L222 90 L230 66Z" fill="#ff6a1a"/>
+<g fill="#ffb020"><circle class="ember" cx="195" cy="58" r="3"/><circle class="ember" cx="215" cy="54" r="2.5"/><circle class="ember" cx="232" cy="58" r="3"/><circle class="ember" cx="205" cy="52" r="2"/></g>
+</svg>
+<h1>Извержение вулкана</h1>
+<p class="sub">Тест из 5 вопросов: проверьте, что вы знаете о вулканах</p>
+</header>
+<div class="bar"><i id="pb"></i></div>
+<main class="card" id="app"></main>
+</div>
+<script>
+const L=['А','Б','В','Г','Д'];
+const Q=[
+{t:'single',hint:'Выберите один правильный ответ',q:'Какая структура образуется на вершине вулкана после извержения?',o:['Кратер','Овраг','Долина','Плато'],a:0,ex:'Правильный ответ: А) Кратер.'},
+{t:'multi',hint:'Выберите несколько вариантов ответа',q:'Какие признаки могут указывать на скорое извержение вулкана?',o:['Учащение землетрясений','Выпадение снега','Усиление выбросов газа и пара','Поднятие уровня моря','Изменение температуры почвы на склонах'],a:[0,2,4],ex:'Правильные ответы: А, В, Д.'},
+{t:'order',hint:'Расставьте от самого низкого к самому высокому',q:'Расположите вулканы по высоте (от самого низкого к самому высокому).',o:[['Б','Эльбрус (Россия)','~5642 м'],['В','Фудзи (Япония)','~3776 м'],['А','Везувий (Италия)','~1281 м'],['Г','Этна (Италия)','~3357 м']],a:['А','Г','В','Б'],ex:'Правильный порядок: Везувий (~1281 м) → Этна (~3357 м) → Фудзи (~3776 м) → Эльбрус (~5642 м).'},
+{t:'num',hint:'Запишите ответ в виде числа',q:'Через сколько часов пепел достигнет города?',task:'Вулкан выбрасывает столб пепла на высоту 8 км. Ветер сносит пепел в сторону города, который находится в 40 км от вулкана. Скорость ветра — 20 км/ч. Через сколько часов пепел достигнет города? Успеют ли жители эвакуироваться, если на эвакуацию нужно 3 часа?',ph:'Например, 5',a:2,ex:'Время = расстояние ÷ скорость = 40 ÷ 20 = 2 часа. Пепел дойдёт через 2 часа, а на эвакуацию нужно 3 часа, поэтому жители не успеют эвакуироваться полностью — нужны срочные меры.'},
+{t:'text',hint:'Введите название вулкана',q:'Угадайте вулкан по описанию.',task:'Этот вулкан находится в Италии, на побережье Неаполитанского залива. В 79 году н. э. его извержение уничтожило города Помпеи и Геркуланум. Считается одним из самых опасных вулканов мира, хотя его высота — всего около 1281 м.',ph:'Например, Кракатау',a:'Везувий',ex:'Правильный ответ: Везувий.'}
+];
+let i=0,score=0,res=[],done=false,st={};
+const $=s=>document.querySelector(s),app=$('#app');
+function reset(){st={sel:null,multi:new Set(),ord:null,val:''};done=false}
+function start(){i=0;score=0;res=[];reset();lockT=Date.now();render()}
+function render(){
+ $('#pb').style.width=(i/Q.length*100)+'%';
+ if(i>=Q.length)return finish();
+ const q=Q[i];
+ if(q.t==='order'&&!st.ord)st.ord=q.o.map(x=>x[0]);
+ let h=`<div class="meta"><span>Вопрос ${i+1} из ${Q.length}</span><span>Баллы: ${score}</span></div><span class="hint">${q.hint}</span><h2>${q.q}</h2>`;
+ if(q.task)h=h.replace(`<h2>${q.q}</h2>`,`<div class="task">${q.task}</div><h2>${q.q}</h2>`);
+ if(q.t==='single'||q.t==='multi'){
+  h+=q.o.map((o,k)=>{let c='opt';
+   const on=q.t==='single'?st.sel===k:st.multi.has(k);
+   if(on)c+=' sel';
+   if(done){const right=q.t==='single'?q.a===k:q.a.includes(k);if(right)c+=' ok';else if(on)c+=' bad'}
+   return `<button class="${c}" data-k="${k}" ${done?'disabled':''}><b>${L[k]}</b><span>${o}</span></button>`}).join('');
+ }else if(q.t==='order'){
+  h+=st.ord.map((id,p)=>{const o=q.o.find(x=>x[0]===id);let c='opt';
+   if(done)c+=q.a[p]===id?' ok':' bad';
+   return `<div class="${c}"><b>${p+1}</b><span>${o[1]}${done?' — '+o[2]:''}</span><span class="row"><button data-m="${p},-1" ${done||p===0?'disabled':''} aria-label="Выше">↑</button><button data-m="${p},1" ${done||p===st.ord.length-1?'disabled':''} aria-label="Ниже">↓</button></span></div>`}).join('');
+ }else{
+  h+=`<input id="in" type="text" ${q.t==='num'?'inputmode="decimal"':''} placeholder="${q.ph}" value="${st.val}" ${done?'disabled':''} autocomplete="off">`;
+ }
+ if(done){const r=res[i];h+=`<div class="fb ${r?'ok':'bad'}"><b>${r?'Верно!':'Не совсем.'}</b> ${q.ex}</div>`}
+ h+=done?`<button class="btn" id="nx">${i===Q.length-1?'Показать результат':'Дальше →'}</button>`:`<button class="btn" id="ck">Проверить</button>`;
+ app.innerHTML=h;
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  if(q.t==='single')st.sel=k;else st.multi.has(k)?st.multi.delete(k):st.multi.add(k);render()});
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const[p,d]=b.dataset.m.split(',').map(Number);
+  [st.ord[p],st.ord[p+d]]=[st.ord[p+d],st.ord[p]];render()});
+ const inp=$('#in');if(inp)inp.oninput=()=>st.val=inp.value;
+ if(inp&&!done)inp.onkeydown=e=>{if(e.key==='Enter')check()};
+ const ck=$('#ck');if(ck)ck.onclick=check;
+ const nx=$('#nx');if(nx)nx.onclick=()=>{i++;reset();lockT=Date.now();render();window.scrollTo(0,0)};
+}
+let lockT=0;
+app.addEventListener('click',e=>{if(e.target.closest('#ck,#nx,#rs')&&Date.now()-lockT<450){e.stopImmediatePropagation();e.preventDefault()}},true);
+function check(){
+ const q=Q[i];let ok=false;
+ if(q.t==='single')ok=st.sel===q.a;
+ else if(q.t==='multi')ok=st.multi.size===q.a.length&&q.a.every(x=>st.multi.has(x));
+ else if(q.t==='order')ok=q.a.every((x,p)=>st.ord[p]===x);
+ else if(q.t==='num'){const m=String(st.val).replace(',','.').match(/-?\d+(\.\d+)?/);ok=!!m&&parseFloat(m[0])===q.a}
+ else{const v=st.val.trim().toLowerCase().replace(/ё/g,'е');ok=v.includes('везуви')||v.includes('vesuv')}
+ if((q.t==='single'&&st.sel===null)||(q.t==='multi'&&!st.multi.size)||((q.t==='num'||q.t==='text')&&!st.val.trim())){
+  const b=$('#ck');b.textContent='Сначала выберите или введите ответ';setTimeout(()=>{const c=$('#ck');if(c)c.textContent='Проверить'},1500);return}
+ res[i]=ok;if(ok)score++;done=true;lockT=Date.now();render();
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ticketSVG(name){
+ const has=!!name,t=esc(has?name:'Ваши фамилия и имя'),fs=name.length>30?20:name.length>22?25:32;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="Georgia,'Times New Roman',serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e0f08"/><stop offset="1" stop-color="#120706"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0a08"/><stop offset="1" stop-color="#6a2410"/></linearGradient>
+<radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9d1c" stop-opacity=".75"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3022"/><stop offset="1" stop-color="#1c0b08"/></linearGradient></defs>
+<rect width="800" height="360" rx="24" fill="url(#bg)"/>
+<path d="M560 0H776a24 24 0 0 1 24 24V336a24 24 0 0 1-24 24H560Z" fill="url(#sky)"/>
+<ellipse cx="680" cy="150" rx="115" ry="125" fill="url(#gl)"/>
+<g fill="#6b4a40"><circle cx="692" cy="62" r="22" opacity=".55"/><circle cx="708" cy="34" r="16" opacity=".45"/><circle cx="674" cy="22" r="12" opacity=".4"/></g>
+<path d="M668 172C658 125 672 100 690 84C708 100 722 125 714 172Z" fill="#ff9d1c"/>
+<path d="M565 360L645 165L668 172L690 162L714 172L735 165L800 360Z" fill="url(#mt)"/>
+<path d="M668 172L660 232L672 216L680 282L690 222L700 304L706 216L714 172Z" fill="#ff6a1a"/>
+<g fill="#ffb020"><circle cx="650" cy="110" r="3"/><circle cx="736" cy="96" r="3.5"/><circle cx="712" cy="60" r="2.5"/><circle cx="662" cy="70" r="2.5"/></g>
+<line x1="560" y1="16" x2="560" y2="344" stroke="#ff9d1c" stroke-width="2" stroke-dasharray="6 8" opacity=".6"/>
+<rect x="3" y="3" width="794" height="354" rx="22" fill="none" stroke="#ff6a1a" stroke-width="3"/>
+<text x="40" y="80" font-size="40" font-weight="bold" fill="#ffb020" letter-spacing="2">БИЛЕТ-ПРОПУСК</text>
+<rect x="40" y="94" width="120" height="3" fill="#ff6a1a"/>
+<text x="40" y="132" font-size="22" fill="#fbe9de">к созданию итогового проекта</text>
+<text x="40" y="166" font-size="26" font-weight="bold" fill="#ffffff">на тему: «Вулканы»</text>
+<text x="40" y="228" font-size="14" fill="#c49a88">Фамилия и имя</text>
+<text x="40" y="268" font-size="${fs}" font-weight="bold" fill="${has?'#ffffff':'#7a5648'}">${t}</text>
+<line x1="40" y1="282" x2="520" y2="282" stroke="#ff9d1c" stroke-width="2"/>
+</svg>`}
+const localSave={save:({filename,data})=>new Promise(r=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);r({status:'saved'})})};
+function finish(){
+ $('#pb').style.width='100%';
+ const rev=`<div class="rev">${Q.map((q,k)=>`<div>${res[k]?'✅':'❌'} ${k+1}. ${q.q}</div>`).join('')}</div>`;
+ if(score<4){
+  app.innerHTML=`<div class="score"><div class="big">${score} / ${Q.length}</div><p><b>Пока не хватает баллов.</b> Чтобы получить билет, нужно набрать 4 или 5 баллов. Повторите тему и пройдите тест заново.</p></div>${rev}<button class="btn" id="rs">Пройти тест заново</button>`;
+  $('#rs').onclick=start;return}
+ app.innerHTML=`<div class="score"><div class="big">${score} / ${Q.length}</div><p class="win"><b>Ты справился с этой темой. Получи свой билет и приступай к созданию проекта!</b></p></div>
+<div class="tk" id="tk">${ticketSVG('')}</div>
+<label class="lbl" for="nm">Введите фамилию и имя — они появятся на билете</label>
+<input type="text" id="nm" maxlength="36" placeholder="Например, Иванов Иван" autocomplete="name">
+<button class="btn" id="dl" disabled>Скачать билет (PNG)</button>
+<div class="note" id="nt"></div>
+<button class="btn ghost" id="rs">Пройти тест ещё раз</button>${rev}`;
+ const dlP=(window.claude&&claude.use?claude.use('downloads'):Promise.resolve(null)).catch(()=>null);
+ const nm=$('#nm'),btn=$('#dl'),nt=$('#nt');
+ nm.oninput=()=>{const v=nm.value.trim();$('#tk').innerHTML=ticketSVG(v);btn.disabled=!v;nt.textContent=''};
+ btn.onclick=async()=>{
+  const v=nm.value.trim();if(!v)return;
+  const dl=(await dlP)||localSave;
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=1600;c.height=720;
+   c.getContext('2d').drawImage(img,0,0,1600,720);
+   c.toBlob(b=>{if(!b){nt.textContent='Не удалось создать файл.';return}
+    dl.save({filename:'bilet-vulkany.png',data:b}).then(()=>{nt.textContent='Билет сохранён!'}).catch(e=>{nt.textContent=e&&e.code==='declined'?'Сохранение отменено.':'Не удалось сохранить файл.'})},'image/png')};
+  img.onerror=()=>{nt.textContent='Не удалось создать картинку билета.'};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ticketSVG(v));
+ };
+ $('#rs').onclick=start;
+}
+$('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme.includes('dark')||r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark'};
+start();
+</script>
+</body>
+</html>
